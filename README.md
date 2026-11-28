@@ -52,3 +52,7 @@ scripts/audit.sh            # compiles each file and checks sorry, warnings and 
 ```
 
 Pin: `leanprover/lean4:v4.33.1`, Mathlib `0df444a` (v4.33.1).
+
+## Acquisition after a demand is revealed
+
+A deterministic reader sees a prepared group homomorphism and then chooses paid observations. For homomorphic observations and demand, a single fixed address list achieves the same worst-case feasibility as any adaptive reader. The admissibility predicate can depend on the full order of its addresses. The accompanying finite solver constructs decoders and compares their cost with exhaustive decision trees. [Statements, proofs and scope](PAID-PAGES.md)
