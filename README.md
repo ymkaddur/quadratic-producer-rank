@@ -36,6 +36,27 @@ $x^\top M_\ell x=\sum_kc_{\ell k}(a_k^\top x)^2$.
 | `refuted` | **The largest individual rank does not suffice**: $x_0^2$, $x_1^2$ and $(x_0+x_1)^2$ each have rank 1, but no two shared producers realize all three (their span has dimension 3) | Shows the span bound is the binding constraint, not the per-reader rank | `three_laws_need_three` |
 | `[L]` | **Identical readers share everything**: $N$ readers with one law are served by the producers of a single reader | The shared count does not grow with the number of readers | `identical_readers` |
 
+## Two readers sharing squares ([`SharedSquarePencil.lean`](SharedSquarePencil.lean))
+
+Two readers with laws $x^\top Ax$ and $x^\top Bx$ ($A$ invertible) share $r$ squares when
+$A=L^\top\operatorname{diag}(\alpha)L$ and $B=L^\top\operatorname{diag}(\beta)L$ for one
+$L\in\mathbb R^{r\times n}$. The spectrum of the pencil decides the cost: if $A^{-1}B$ has $n$
+distinct eigenvalues, the minimum is $n$ when they are all real and $n+1$ otherwise, so **one
+extra square serves every complex pair at once**. The written proof of the upper bound and its
+limits are in [`PENCIL-RANK.md`](PENCIL-RANK.md).
+
+| Class | Statement | Lean name |
+|-------|-----------|-----------|
+| `[L-known]` | **Spectral obstruction**: with $n$ shared squares and $A$ invertible there is no non-real eigenpair ($(B-sA)u+tAv=0$, $(B-sA)v-tAu=0$, $t\ne0$ force $u=v=0$). This is simultaneous diagonalization by congruence (Uhlig 1979; Horn and Johnson, §4.5) | `eigenpair_eq_zero` |
+| `[L-known]` | **Lower bound**: a non-real eigenvalue of $A^{-1}B$ forces at least $n+1$ shared squares | `lower_bound` |
+| `[L]` | **Exact minimum 5** for $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+4x_2x_3$ (rotation speeds $1$ and $2$), with explicit integer forms | `minimum_five`, `five_squares`, `realizes_five` |
+| `[L]` | **Sharing beats blocks**: realizing the two blocks separately costs at least $3+3=6$ | `blockwise_cost`, `block_needs_three` |
+| written proof | $n+1$ shared squares suffice whenever $A^{-1}B$ has $n$ distinct eigenvalues (bordering construction); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| open | Conditioning of the bordered certificate; repeated eigenvalues; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+
+`scripts/pencil_bordering.py` checks the bordering construction on random pencils and reports
+its conditioning (numerical evidence only).
+
 ## Why it matters
 
 The quantity that governs how many products a layer needs is the **rank of its joint quadratic
