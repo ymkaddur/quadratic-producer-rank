@@ -108,6 +108,14 @@ of size one into a single layer, which is diagonalizable with real spectrum and 
 Distribute the bad blocks over $\delta$ layers with at most one block per eigenvalue in each layer. Each
 such layer is non-derogatory and costs its dimension plus one. The total is $n+\delta$.
 
+*Conditioning caveat.* Existence is exact, but a sign pattern with many changes between consecutive
+real eigenvalues forces nodes into narrow gaps, and the condition number of $A_H$ grows. An
+independent audit replayed the sign rule 680 times on ten Jordan structures with random nodes and
+found no contradiction. With nodes in $[-2,4.5]$ at mutual distance at least $0.35$, it found a
+realization with $\operatorname{cond}(A_H)<10^7$ for only $6$ of the $16$ sign patterns of $[0]\oplus[1]\oplus J_2(2)\oplus J_2(3)$.
+Realizable does not mean well conditioned; this is the same open problem as for the bordered
+certificate.
+
 *Numerical caveat.* A real Jordan block is a limit of diagonalizable pencils with real spectrum. Its
 *border* shared-square rank is therefore $n$: the residual of an $n$-square search tends to $0$
 without ever reaching it (about $4.6\cdot10^{-6}$ for $J_3(0)$ in our runs). Lower bounds for real
