@@ -22,6 +22,48 @@ realizing the blocks one by one costs $3k$ (each block alone needs three squares
 | $\operatorname{ssr}\le n+1$ for distinct eigenvalues, real or not | written proof below; checked numerically (`scripts/pencil_bordering.py`); **not formalized** |
 | $x_0^2-x_1^2+x_2^2-x_3^2,\ 2x_0x_1+4x_2x_3$ needs exactly $5$ shared squares; blockwise realizations need $6$ | `[L]`: `minimum_five`, `five_squares`, `blockwise_cost` |
 
+## Semisimple pencils: the extra squares count the largest complex eigenspace
+
+**Theorem.** Suppose $A^{-1}B$ is diagonalizable over $\mathbb C$, and let $g$ be the largest
+geometric multiplicity of a non-real eigenvalue ($g=0$ if the spectrum is real). Then
+$$\operatorname{ssr}(A,B)=n+g.$$
+
+The distinct-eigenvalue theorem above is the case $g\le1$. For $k$ rotation blocks the cost is
+$n$ plus the largest number of blocks that share a speed. Equal speeds share nothing: $3k$
+squares for $k$ equal blocks. Distinct speeds share everything: $2k+1$.
+
+| Part | Status |
+|------|--------|
+| **Lower bound** $\operatorname{ssr}\ge n+g$ for every pencil with $A$ invertible and every non-real eigenvalue of geometric multiplicity $g$ (no semisimplicity needed) | `[L]`: `multiplicity_lower_bound`, `realizes_multiplicity_bound` |
+| $2x_0x_1+2x_2x_3$ with $x_0^2-x_1^2+x_2^2-x_3^2$ (equal speeds) needs exactly $6$ shared squares | `[L]`: `minimum_six`, `four_le_finrank_eigenpairSpace`, `realizes_six` |
+| **Upper bound** $\operatorname{ssr}\le n+g$ for semisimple pencils (layering) | written proof below; **not formalized** |
+
+*Lower bound.* Let $\lambda=s+it$ with $t\ne0$ and let
+$S=\{(u,v):(B-sA)u+tAv=0,\ (B-sA)v-tAu=0\}$, the real form of the eigenspace, of dimension $2g$.
+With $r$ squares, $B-sA=L^\top D_cL$ where $c_j=\beta_j-s\alpha_j$. The map
+$\Phi(u,v)=(D_cLu+tD_\alpha Lv,\ D_cLv-tD_\alpha Lu)$ sends $S$ into $\ker L^\top\times\ker L^\top$,
+which has dimension $2(r-n)$ because $L$ has rank $n$. The map is injective: in coordinate $j$ it is
+the $2\times2$ matrix $\begin{pmatrix}c_j&t\alpha_j\\-t\alpha_j&c_j\end{pmatrix}$ with determinant
+$c_j^2+t^2\alpha_j^2$, which vanishes only when $\alpha_j=\beta_j=0$. If $\Phi(u,v)=0$ then
+$\alpha_j(Lu)_j=\alpha_j(Lv)_j=0$ for every $j$, so $Au=Av=0$ and $u=v=0$. Hence $2g\le2(r-n)$.
+
+*Upper bound (layering).* A semisimple real symmetric pencil with $A$ invertible splits into an
+$A$- and $B$-orthogonal direct sum of real blocks: $1\times1$ blocks for real eigenvalues and
+$2\times2$ blocks with spectrum $\{\lambda,\bar\lambda\}$. Eigenspaces of distinct eigenvalues are
+orthogonal for the bilinear form $v^\top Aw$, and on $E_\lambda$ this form is nondegenerate, so
+$E_\lambda$ has a basis $v_1,\dots,v_m$ with $v_i^\top Av_j=\delta_{ij}$. Since
+$\bar v_i\in E_{\bar\lambda}$ is orthogonal to $E_\lambda$, the real planes
+$\operatorname{span}(\operatorname{Re}v_i,\operatorname{Im}v_i)$ are mutually orthogonal for $A$ and
+for $B$. Put all real blocks in one layer, which is diagonalizable and costs its dimension. Then
+distribute the complex blocks over $g$ layers, each holding at most one block per eigenvalue
+pair. Each such layer has distinct eigenvalues and costs its dimension plus one, by the bordering
+theorem. Stacking the layer realizations gives $n+g$ squares.
+
+*Not covered.* Pencils that are not diagonalizable over $\mathbb C$ (Jordan blocks). The natural
+conjecture is $\operatorname{ssr}=n+\delta$, where $\delta$ counts the invariant polynomials of the pencil
+that are not products of distinct real linear factors. This is the symmetric analogue of
+Ja'Ja''s formula for the bilinear rank, and it agrees with the theorem above in the semisimple case.
+
 ## Proof of the upper bound (bordering)
 
 Write $q(\lambda)=\det(B-\lambda A)$, of degree $n$ with leading coefficient
@@ -69,11 +111,11 @@ $A=L^\top D_\alpha L$, $B=L^\top D_\beta L$ with $n+1$ squares. $\square$
 
 ## Scope and limits
 
-* **Repeated eigenvalues.** The theorem needs distinct eigenvalues. For $k$ copies of the *same*
-  rotation block the bilinear (non-symmetric) rank of the pencil is $3k$ by Ja'Ja's formula
-  $n+\delta$ for pencils (SIAM J. Comput. 1979), and blockwise realization attains it, so the
-  extra square is shared only between distinct speeds. A numerical search agrees
-  (`scripts/pencil_bordering.py --equal-speeds`); this is evidence, not a proof.
+* **Repeated eigenvalues.** Settled for semisimple pencils by the multiplicity theorem above:
+  $k$ copies of the *same* rotation block need $3k$ squares, the blockwise cost, so the extra
+  square is shared only between distinct speeds. The Lean lower bound `multiplicity_lower_bound`
+  holds for every pencil. The case $k=2$ is the exact `minimum_six`. A numerical search agrees
+  (`scripts/pencil_bordering.py --equal-speeds`). Pencils with Jordan blocks remain open.
 * **Conditioning.** The bordered certificate is exact over $\mathbb R$ but its coefficients can
   be badly conditioned when the nodes are far from the spectrum (an independent audit measured
   condition numbers up to $10^{10}$ and a strong correlation between the condition number and the

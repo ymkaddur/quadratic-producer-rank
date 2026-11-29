@@ -51,8 +51,11 @@ limits are in [`PENCIL-RANK.md`](PENCIL-RANK.md).
 | `[L-known]` | **Lower bound**: a non-real eigenvalue of $A^{-1}B$ forces at least $n+1$ shared squares | `lower_bound` |
 | `[L]` | **Exact minimum 5** for $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+4x_2x_3$ (rotation speeds $1$ and $2$), with explicit integer forms | `minimum_five`, `five_squares`, `realizes_five` |
 | `[L]` | **Sharing beats blocks**: realizing the two blocks separately costs at least $3+3=6$ | `blockwise_cost`, `block_needs_three` |
+| `[L]` | **Multiplicity lower bound**: a non-real eigenvalue of geometric multiplicity $g$ forces at least $n+g$ shared squares (the real form of its eigenspace injects into $(\ker L^\top)^2$) | `multiplicity_lower_bound`, `realizes_multiplicity_bound` |
+| `[L]` | **Equal speeds share nothing**: $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+2x_2x_3$ need exactly $6$ squares, against $5$ for speeds $1$ and $2$ | `minimum_six`, `realizes_six`, `four_le_finrank_eigenpairSpace` |
 | written proof | $n+1$ shared squares suffice whenever $A^{-1}B$ has $n$ distinct eigenvalues (bordering construction); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
-| open | Conditioning of the bordered certificate; repeated eigenvalues; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| written proof | For pencils diagonalizable over $\mathbb C$, $\operatorname{ssr}=n+g$ with $g$ the largest multiplicity of a non-real eigenvalue (layering); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| open | Conditioning of the bordered certificate; pencils with Jordan blocks; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
 
 `scripts/pencil_bordering.py` checks the bordering construction on random pencils and reports
 its conditioning (numerical evidence only).
