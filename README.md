@@ -61,6 +61,22 @@ limits are in [`PENCIL-RANK.md`](PENCIL-RANK.md).
 `scripts/pencil_bordering.py` checks the bordering construction on random pencils and reports
 its conditioning (numerical evidence only).
 
+## Three readers ([`ThreeReaders.lean`](ThreeReaders.lean))
+
+With a third reader the overhead of sharing becomes linear in `n`. If $A$ is invertible, every
+shared realization of $(A,B,C)$ with $r$ squares satisfies
+$\operatorname{rank}(BA^{-1}C-CA^{-1}B)+2n\le2r$ (Strassen's commutator bound). It is proved here
+through the Koszul flattening $\begin{pmatrix}0&C&-B\-C&0&A\B&-A&0\end{pmatrix}$, with no
+condition on the weights. For generic triples the commutator has full rank, so they need at least
+$1.5n$ squares, whereas a generic pair needs $n$ or $n+1$.
+
+| Class | Statement | Lean name |
+|-------|-----------|-----------|
+| `[L-known]` | Koszul/Strassen bound $\operatorname{rank}(BA^{-1}C-CA^{-1}B)+2n\le2r$ | `koszul_lower_bound` |
+| `[L]` | Each shared square adds rank two to the flattening; the flattening of three diagonal laws of size $r$ has rank $\le2r$ | `rank_koszul_diagonal_le`, `koszul_congr` |
+| `[L]` | The kernel of the flattening embeds in the kernel of the commutator, so its rank is $\ge2n+\operatorname{rank}$ | `rank_koszul_ge` |
+| `[L]` | $\sum x_i^2$, $\sum(i+1)x_i^2$, $2x_0x_1+2x_2x_3$ on $\mathbb R^4$ need **exactly 6** shared squares, while the pairs with $\sum x_i^2$ need only 4 | `minimum_six_three`, `pair_AB`, `pair_AC` |
+
 ## Why it matters
 
 The quantity that governs how many products a layer needs is the **rank of its joint quadratic
