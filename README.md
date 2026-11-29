@@ -55,7 +55,8 @@ limits are in [`PENCIL-RANK.md`](PENCIL-RANK.md).
 | `[L]` | **Equal speeds share nothing**: $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+2x_2x_3$ need exactly $6$ squares, against $5$ for speeds $1$ and $2$ | `minimum_six`, `realizes_six`, `four_le_finrank_eigenpairSpace` |
 | written proof | $n+1$ shared squares suffice whenever $A^{-1}B$ has $n$ distinct eigenvalues (bordering construction); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
 | written proof | For pencils diagonalizable over $\mathbb C$, $\operatorname{ssr}=n+g$ with $g$ the largest multiplicity of a non-real eigenvalue (layering); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
-| open | Conditioning of the bordered certificate; pencils with Jordan blocks; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| written proof | **All regular pencils**: $\operatorname{ssr}=n+\delta$, with $\delta$ the largest number of bad Jordan blocks at one eigenvalue. This equals Ja'Ja''s bilinear rank: sharing squares costs nothing beyond unrestricted products. The upper bound comes from non-derogatory bordering with an exact sign rule plus layering. The lower bound uses Ja'Ja' (cited) and `multiplicity_lower_bound` | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| open | Conditioning of the bordered certificate; formalizing the upper bounds; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
 
 `scripts/pencil_bordering.py` checks the bordering construction on random pencils and reports
 its conditioning (numerical evidence only).

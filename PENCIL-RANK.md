@@ -59,10 +59,59 @@ distribute the complex blocks over $g$ layers, each holding at most one block pe
 pair. Each such layer has distinct eigenvalues and costs its dimension plus one, by the bordering
 theorem. Stacking the layer realizations gives $n+g$ squares.
 
-*Not covered.* Pencils that are not diagonalizable over $\mathbb C$ (Jordan blocks). The natural
-conjecture is $\operatorname{ssr}=n+\delta$, where $\delta$ counts the invariant polynomials of the pencil
-that are not products of distinct real linear factors. This is the symmetric analogue of
-Ja'Ja''s formula for the bilinear rank, and it agrees with the theorem above in the semisimple case.
+## General regular pencils: $\operatorname{ssr}=n+\delta$
+
+**Theorem.** Let $A,B$ be real symmetric with $A$ invertible. Call a Jordan block of $A^{-1}B$
+*bad* if its eigenvalue is non-real, or if its eigenvalue is real and the block has size at least $2$.
+Let $\delta$ be the largest number of bad blocks at a single eigenvalue. Then
+$$\operatorname{ssr}(A,B)=n+\delta .$$
+Equivalently, $\delta$ is the number of invariant polynomials of the pencil that are not products of
+distinct real linear factors. So the shared-square rank equals Ja'Ja''s bilinear rank of the pencil:
+for two quadratic readers, sharing squares costs nothing beyond what unrestricted bilinear products
+cost.
+
+| Part | Status |
+|------|--------|
+| $\operatorname{ssr}\ge n+\delta$ | Non-real eigenvalues: `[L]` `multiplicity_lower_bound`. Real Jordan blocks: Ja'Ja''s formula $n+\delta$ for the bilinear rank of nonsingular pencils (SIAM J. Comput. 8, 1979), since a shared realization is a bilinear one; cited, not re-derived |
+| $\operatorname{ssr}\le n+1$ for non-derogatory pencils (one Jordan block per eigenvalue), every sign characteristic | written proof below; the sign rule is checked exactly on eight pencils (`scripts/pencil_nonderogatory.py`) |
+| $\operatorname{ssr}\le n+\delta$ in general | layering, written |
+
+*Non-derogatory bordering.* Let $\chi$ be the monic characteristic polynomial of $A^{-1}B$ (degree
+$n$, repeated roots allowed). Choose distinct rational nodes $\mu_0,\dots,\mu_n$ that are not roots of $\chi$
+and a scalar $s\ne0$. Set $V_j=\prod_{k\ne j}(\mu_j-\mu_k)$, $a_j=s\,V_j/\chi(\mu_j)$ and $b_j=\mu_ja_j$,
+and restrict $\operatorname{diag}(a)$, $\operatorname{diag}(b)$ to the hyperplane $H=\{\sum y_j=0\}$.
+
+1. $\det(\lambda A_H-B_H)$ is a positive multiple of $\prod_j a_j\cdot\sum_j\prod_{k\ne j}(\lambda-\mu_k)/a_j$.
+   This polynomial of degree at most $n$ takes the value $(\prod_k a_k/s)\,\chi(\mu_j)$ at each node, so by
+   Lagrange interpolation it is a multiple of $\chi$.
+2. Every eigenvalue of the restriction has geometric multiplicity one. An eigenvector is
+   $y_j\propto1/(b_j-\lambda a_j)$, unique up to scale. The restriction is therefore non-derogatory, with
+   the same Jordan structure as $A^{-1}B$.
+3. *Sign characteristic.* Take a real root $\lambda_0$ of multiplicity $m$ and the secular function
+   $f(\lambda)=\sum_j1/(\lambda a_j-b_j)=\chi(\lambda)/(s\,N_0(\lambda))$, where $N_0=\prod_j(\lambda-\mu_j)$.
+   $\det(\lambda A_H-B_H)$ is a positive multiple of $\prod_j(\lambda a_j-b_j)\,f(\lambda)$. On $H$, the restricted
+   form $\lambda_0A_H-B_H$ has inertia $(p-1,q-1,1)$, where $(p,q)$ is the inertia of $\operatorname{diag}(\lambda_0a_j-b_j)$.
+   The analytic eigenvalue function of $\lambda A_H-B_H$ that vanishes at $\lambda_0$ therefore has leading
+   coefficient of sign $-\operatorname{sign}f^{(m)}(\lambda_0)$. By the Gohberg–Lancaster–Rodman characterization,
+   this sign is the sign characteristic $\varepsilon(\lambda_0)$:
+   $$\varepsilon(\lambda_0)=-\operatorname{sign}(s)\,\operatorname{sign}\chi^{(m)}(\lambda_0)\,\operatorname{sign}N_0(\lambda_0).$$
+4. The factor $\operatorname{sign}N_0(\lambda_0)=(-1)^{\#\{j:\mu_j>\lambda_0\}}$ is controlled by where the nodes
+   sit. As in the distinct case, one node per sign change between consecutive real roots, one to
+   the right if needed and the rest on the left realize any prescribed signs. $\operatorname{sign}(s)$ adds a free
+   global flip.
+5. Real symmetric pencils with $A$ invertible are classified up to congruence by Jordan structure and
+   sign characteristic (Thompson 1991; Lancaster and Rodman, SIAM Review 2005). The restriction is
+   therefore congruent to $(A,B)$, and its $n+1$ coordinate squares realize $(A,B)$.
+
+*Layering.* Decompose $(A,B)$ into an orthogonal direct sum of canonical blocks. Put every real block
+of size one into a single layer, which is diagonalizable with real spectrum and costs its dimension.
+Distribute the bad blocks over $\delta$ layers with at most one block per eigenvalue in each layer. Each
+such layer is non-derogatory and costs its dimension plus one. The total is $n+\delta$.
+
+*Numerical caveat.* A real Jordan block is a limit of diagonalizable pencils with real spectrum. Its
+*border* shared-square rank is therefore $n$: the residual of an $n$-square search tends to $0$
+without ever reaching it (about $4.6\cdot10^{-6}$ for $J_3(0)$ in our runs). Lower bounds for real
+Jordan blocks cannot be seen numerically and rest on exact arguments.
 
 ## Proof of the upper bound (bordering)
 
