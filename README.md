@@ -36,6 +36,47 @@ $x^\top M_\ell x=\sum_kc_{\ell k}(a_k^\top x)^2$.
 | `refuted` | **The largest individual rank does not suffice**: $x_0^2$, $x_1^2$ and $(x_0+x_1)^2$ each have rank 1, but no two shared producers realize all three (their span has dimension 3) | Shows the span bound is the binding constraint, not the per-reader rank | `three_laws_need_three` |
 | `[L]` | **Identical readers share everything**: $N$ readers with one law are served by the producers of a single reader | The shared count does not grow with the number of readers | `identical_readers` |
 
+## Two readers sharing squares ([`SharedSquarePencil.lean`](SharedSquarePencil.lean))
+
+Two readers with laws $x^\top Ax$ and $x^\top Bx$ ($A$ invertible) share $r$ squares when
+$A=L^\top\operatorname{diag}(\alpha)L$ and $B=L^\top\operatorname{diag}(\beta)L$ for one
+$L\in\mathbb R^{r\times n}$. The spectrum of the pencil decides the cost: if $A^{-1}B$ has $n$
+distinct eigenvalues, the minimum is $n$ when they are all real and $n+1$ otherwise, so **one
+extra square serves every complex pair at once**. The written proof of the upper bound and its
+limits are in [`PENCIL-RANK.md`](PENCIL-RANK.md).
+
+| Class | Statement | Lean name |
+|-------|-----------|-----------|
+| `[L-known]` | **Spectral obstruction**: with $n$ shared squares and $A$ invertible there is no non-real eigenpair ($(B-sA)u+tAv=0$, $(B-sA)v-tAu=0$, $t\ne0$ force $u=v=0$). This is simultaneous diagonalization by congruence (Uhlig 1979; Horn and Johnson, §4.5) | `eigenpair_eq_zero` |
+| `[L-known]` | **Lower bound**: a non-real eigenvalue of $A^{-1}B$ forces at least $n+1$ shared squares | `lower_bound` |
+| `[L]` | **Exact minimum 5** for $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+4x_2x_3$ (rotation speeds $1$ and $2$), with explicit integer forms | `minimum_five`, `five_squares`, `realizes_five` |
+| `[L]` | **Sharing beats blocks**: realizing the two blocks separately costs at least $3+3=6$ | `blockwise_cost`, `block_needs_three` |
+| `[L]` | **Multiplicity lower bound**: a non-real eigenvalue of geometric multiplicity $g$ forces at least $n+g$ shared squares (the real form of its eigenspace injects into $(\ker L^\top)^2$) | `multiplicity_lower_bound`, `realizes_multiplicity_bound` |
+| `[L]` | **Equal speeds share nothing**: $x_0^2-x_1^2+x_2^2-x_3^2$ and $2x_0x_1+2x_2x_3$ need exactly $6$ squares, against $5$ for speeds $1$ and $2$ | `minimum_six`, `realizes_six`, `four_le_finrank_eigenpairSpace` |
+| written proof | $n+1$ shared squares suffice whenever $A^{-1}B$ has $n$ distinct eigenvalues (bordering construction); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| written proof | For pencils diagonalizable over $\mathbb C$, $\operatorname{ssr}=n+g$ with $g$ the largest multiplicity of a non-real eigenvalue (layering); not formalized | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| written proof | **All regular pencils**: $\operatorname{ssr}=n+\delta$, with $\delta$ the largest number of bad Jordan blocks at one eigenvalue. This equals Ja'Ja''s bilinear rank: sharing squares costs nothing beyond unrestricted products. The upper bound comes from non-derogatory bordering with an exact sign rule plus layering. The lower bound uses Ja'Ja' (cited) and `multiplicity_lower_bound` | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+| open | Conditioning of the bordered certificate; formalizing the upper bounds; three or more readers | [`PENCIL-RANK.md`](PENCIL-RANK.md) |
+
+`scripts/pencil_bordering.py` checks the bordering construction on random pencils and reports
+its conditioning (numerical evidence only).
+
+## Three readers ([`ThreeReaders.lean`](ThreeReaders.lean))
+
+With a third reader the overhead of sharing becomes linear in `n`. If $A$ is invertible, every
+shared realization of $(A,B,C)$ with $r$ squares satisfies
+$\operatorname{rank}(BA^{-1}C-CA^{-1}B)+2n\le2r$ (Strassen's commutator bound). It is proved here
+through the Koszul flattening $\begin{pmatrix}0&C&-B\-C&0&A\B&-A&0\end{pmatrix}$, with no
+condition on the weights. For generic triples the commutator has full rank, so they need at least
+$1.5n$ squares, whereas a generic pair needs $n$ or $n+1$.
+
+| Class | Statement | Lean name |
+|-------|-----------|-----------|
+| `[L-known]` | Koszul/Strassen bound $\operatorname{rank}(BA^{-1}C-CA^{-1}B)+2n\le2r$ | `koszul_lower_bound` |
+| `[L]` | Each shared square adds rank two to the flattening; the flattening of three diagonal laws of size $r$ has rank $\le2r$ | `rank_koszul_diagonal_le`, `koszul_congr` |
+| `[L]` | The kernel of the flattening embeds in the kernel of the commutator, so its rank is $\ge2n+\operatorname{rank}$ | `rank_koszul_ge` |
+| `[L]` | $\sum x_i^2$, $\sum(i+1)x_i^2$, $2x_0x_1+2x_2x_3$ on $\mathbb R^4$ need **exactly 6** shared squares, while the pairs with $\sum x_i^2$ need only 4 | `minimum_six_three`, `pair_AB`, `pair_AC` |
+
 ## Why it matters
 
 The quantity that governs how many products a layer needs is the **rank of its joint quadratic
